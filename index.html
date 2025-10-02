@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Happy 20th Birthday — Your Golden Vault 💖</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&family=Gloria+Hallelujah&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#ffd700;
+  --deep:#0b0b0b;
+  --muted:#1a1a1a;
+  --accent:#ff4e8d;
+  --red:#ff4d6d;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Quicksand',sans-serif;background:linear-gradient(135deg,#050505,#121212);color:var(--gold);-webkit-font-smoothing:antialiased}
+
+/* LOCK SCREEN */
+#lockScreen{position:fixed;inset:0;background:rgba(255,182,193,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:9999;padding:24px}
+#lockScreen h2{font-family:'Pacifico',cursive;color:var(--accent);margin:0 0 12px;font-size:2rem}
+#lockScreen input{padding:12px 16px;border-radius:25px;border:2px solid var(--accent);width:260px;font-size:1rem;text-align:center}
+#lockScreen button{margin-top:12px;padding:10px 22px;border-radius:25px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:background .2s}
+#lockScreen button:hover{background:#e23773}
+#countdownLock{margin-top:18px;padding:10px 18px;border-radius:18px;background:var(--accent);color:#fff;font-weight:600}
+#lockHint{margin-top:10px;color:#6b1e46;font-size:.95rem}
+
+/* MAIN VAULT */
+#mainContent{display:none;min-height:100vh;padding:30px 18px 90px;position:relative;background:linear-gradient(135deg,#000,#111,#222)}
+
+/* greeting card */
+.card{background:rgba(0,0,0,0.68);border:2px solid rgba(255,215,0,0.95);border-radius:18px;padding:26px;margin:10px auto 30px;max-width:980px;display:flex;gap:20px;align-items:center;box-shadow:0 8px 40px rgba(0,0,0,0.7);animation:cardIn .9s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.card img{width:360px;border-radius:14px;border:3px solid var(--gold);object-fit:cover}
+.card .text{flex:1;text-align:left}
+.card h1{font-family:'Pacifico',cursive;color:var(--gold);margin:0 0 10px;font-size:2.6rem}
+.card p{color:#fff;line-height:1.5;font-size:1.15rem;white-space:pre-line}
+
+/* menu hearts */
+.menu{display:flex;flex-wrap:wrap;gap:30px;justify-content:center;margin-top:6px}
+.heartWrap{display:flex;flex-direction:column;align-items:center}
+.heartBtn{width:120px;height:120px;background:var(--red);display:flex;align-items:center;justify-content:center;clip-path:path("M61.6,16.6c-8-8-21.1-8-29.1,0L30,19.1l-2.5-2.5c-8-8-21.1-8-29.1,0s-8,21.1,0,29.1L30,77.4l31.6-31.6C69.6,37.7,69.6,24.6,61.6,16.6z");color:#fff;font-size:1.6rem;box-shadow:0 8px 30px rgba(255,0,0,0.25);transition:transform .25s,box-shadow .25s;cursor:pointer}
+.heartBtn:hover{transform:scale(1.12);box-shadow:0 12px 40px rgba(255,0,0,0.4)}
+.label{margin-top:8px;color:var(--gold);font-weight:600;text-align:center}
+
+/* balloons & sparkles */
+.balloon, .sparkle{pointer-events:none}
+.balloon{position:fixed;bottom:-200px;width:70px;height:90px;border-radius:50%;opacity:.95;z-index:1}
+.balloon::after{content:"";position:absolute;left:50%;bottom:-40px;width:3px;height:38px;background:rgba(255,255,255,0.8);transform:translateX(-50%);border-radius:2px}
+@keyframes floatUp{0%{transform:translateY(0)}100%{transform:translateY(-120vh)}}
+.sparkle{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--gold);opacity:0.9;z-index:1;filter:blur(.4px)}
+@keyframes sparkleAnim{0%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+
+/* overlay & modal base */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);display:none;align-items:center;justify-content:center;z-index:10000;padding:18px}
+.modal{width:100%;max-width:920px;border-radius:14px;background:linear-gradient(180deg,#070707,#0f0f0f);border:2px solid rgba(255,215,0,0.9);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.6);color:var(--gold);transform-origin:center center;animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal h2{font-family:'Pacifico',cursive;color:var(--gold);margin:0 0 8px}
+.modal .hint{color:#fff;margin-bottom:8px;opacity:.95}
+.pw-row{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.pw-row input[type="password"]{flex:1;padding:10px;border-radius:12px;border:2px solid rgba(255,215,0,0.12);background:#111;color:var(--gold)}
+.pw-row button{padding:10px 14px;border-radius:14px;border:none;background:var(--accent);color:#fff;cursor:pointer;font-weight:700}
+.modal .content{display:none;padding-top:10px;color:#fff;line-height:1.5}
+.modal .big-card{background:linear-gradient(180deg,rgba(255,215,0,0.04),rgba(255,215,0,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,215,0,0.06)}
+.closeBtn{margin-top:14px;padding:10px 16px;border-radius:12px;background:#222;border:1px solid rgba(255,215,0,0.08);color:var(--gold);cursor:pointer}
+
+/* category text areas */
+.content img, .content video, .content audio{margin:8px 0;max-width:100%;border-radius:8px;outline:none}
+
+/* scrapbook / quiz */
+.scrapbook-theme{background:linear-gradient(135deg,#e7c9e7,#f6d3d3,#c9e4f6);border-radius:12px;padding:22px;color:#3d2c2e;max-height:80vh;overflow:auto}
+.scrapbook-theme h2{font-family:'Pacifico',cursive;color:#b83b5e;margin-top:0}
+.scrapbook .question-card{background:#fffaf2;border:2px dashed #d88a9c;border-radius:18px;padding:18px;margin:18px auto;max-width:720px;position:relative;box-shadow:4px 6px 15px rgba(0,0,0,0.15)}
+.scrapbook .question-card::before{content:"";position:absolute;top:-12px;left:40%;width:78px;height:22px;background:#f3dcb2;border:1px solid #c99958;transform:rotate(-5deg);box-shadow:1px 2px 3px rgba(0,0,0,0.2)}
+.scrapbook .question{font-family:'Gloria Hallelujah',cursive;font-size:1.15rem;margin-bottom:12px;color:#3d2c2e}
+.scrapbook textarea{width:100%;padding:10px;border-radius:10px;border:2px solid #e4a3b2;font-family:'Gloria Hallelujah',cursive;background:#fff7f9;min-height:72px}
+.scrapbook button{padding:8px 16px;border-radius:18px;border:none;background:#c94f7c;color:#fff;cursor:pointer}
+.scrapbook button:hover{background:#a73764}
+.scrapbook .answer-display{margin-top:12px;padding:10px;background:#f3d7e5;border-left:4px solid #c94f7c;border-radius:10px;font-style:italic;color:#2e2b2c;white-space:pre-line}
+
+/* responsive */
+@media(max-width:880px){.card{flex-direction:column;text-align:center}.card img{width:260px;margin-bottom:10px}}
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen" aria-hidden="false">
+  <h2>Enter Password to Unlock 🎁</h2>
+  <input id="mainPw" type="password" placeholder="Password">
+  <button id="unlockBtn">Unlock 💖</button>
+  <div id="countdownLock">⏳ loading...</div>
+  <div id="lockHint">Hint: your special word ✨</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" aria-hidden="true">
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Greeting -->
+  <div class="card" role="region" aria-label="greeting">
+    <img src="your-photo.jpg" alt="Us together">
+    <div class="text">
+      <h1>Happy 20th Birthday My Pookie 🐻</h1>
+      <p>Sweetest Ahmad, my Pookie 🐻💌 — today is not just your birthday, it’s a celebration of *you*. Even with exams around, nothing can dim the glow of this special day ✨. I may not be beside you yet, but my love wraps you like a warm hug from afar 🤗. You’re my greatest blessing, my best friend, my safe place, and my forever. 🌸 I can’t wait for the day we celebrate *together* — until then, this little vault is filled with my heart for you 💖. Mano loves you endlessly, more than words, time, or distance could ever explain 💌🌹</p>
+    </div>
+  </div>
+
+<!-- MENU -->
+<div class="menu" role="navigation" aria-label="vault menu">
+  <div class="heartWrap"><div class="heartBtn" data-cat="voice">🎤</div><div class="label">Voice Notes</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="video">🎥</div><div class="label">Video Messages</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="promises">🌟</div><div class="label">Future Promises</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="gallery">📸</div><div class="label">Gallery</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="reasons">💕</div><div class="label">20 Reasons I Love You</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="eggs">🥚</div><div class="label">Easter Egg</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="exam">📚</div><div class="label">Open After Exam</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="letters">💌</div><div class="label">Love Letters</div></div>
+  <div class="heartWrap"><div class="heartBtn" data-cat="quiz">📝</div><div class="label">Birthday Quiz</div></div>
+</div>
+
+<!-- MODALS (voice, video, gallery, letters, promises, reasons, eggs, exam, quiz) -->
+<!-- For brevity, modal structures for each category can be added following the voice/video/letters pattern above, replacing with your files and exact texts -->
+
+<script>
+// LOCK SCREEN
+const unlockBtn=document.getElementById("unlockBtn");
+const mainPw=document.getElementById("mainPw");
+const mainContent=document.getElementById("mainContent");
+const lockScreen=document.getElementById("lockScreen");
+const bgMusic=document.getElementById("bgMusic");
+const countdownLock=document.getElementById("countdownLock");
+const unlockPassword="pookie20";
+
+unlockBtn.onclick=function(){
+  if(mainPw.value===unlockPassword){
+    lockScreen.style.display="none";
+    mainContent.style.display="block";
+    mainContent.setAttribute("aria-hidden","false");
+    bgMusic.play();
+  }else alert("Wrong password! 💔");
+};
+
+// Countdown
+const targetDate=new Date("October 3, 2025 00:00:00").getTime();
+setInterval(function(){
+  const now=new Date().getTime();
+  const diff=targetDate-now;
+  if(diff<=0) countdownLock.textContent="🎉 It's time! 🎉";
+  else{
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+    countdownLock.textContent=`Countdown: ${d}d ${h}h ${m}m ${s}s`;
+  }
+},1000);
+
+// Open modals
+document.querySelectorAll(".heartBtn").forEach(btn=>{
+  btn.addEventListener("click",()=>{document.getElementById(btn.getAttribute("data-cat")+"Modal").style.display="flex";});
+});
+function closeModal(id){document.getElementById(id).style.display="none"}
+
+// Passwords
+const passwords={
+  voice:"sweetnote",
+  video:"smile123",
+  gallery:"memories",
+  letters:"loveletters",
+  promises:"future123",
+  reasons:"20love",
+  eggs:"surprise",
+  exam:"afterexam",
+  quiz:"quiztime"
+};
+function checkPassword(cat){
+  const pwInput=document.getElementById(cat+"Pw");
+  if(pwInput.value===passwords[cat])document.querySelector("#"+cat+"Modal .content").style.display="block";
+  else alert("Wrong password! ❌");
+}
+
+// QUIZ
+function submitQuiz(){
+  const a1=document.getElementById("q1").value.toLowerCase().trim();
+  const a2=document.getElementById("q2").value.toLowerCase().trim();
+  let score=0;
+  if(a1==="pink") score++;
+  if(a2==="school") score++;
+  document.getElementById("quizResult").textContent=`You got ${score}/2 correct! 💖`;
+}
+
+// Balloons
+for(let i=0;i<15;i++){
+  let b=document.createElement("div");b.classList.add("balloon");
+  b.style.background=["#ff4e8d","#ffcb77","#ffd700","#ff6f61","#e7c9e7"][Math.floor(Math.random()*5)];
+  b.style.left=Math.random()*100+"%";
+  b.style.animation=`floatUp ${8+Math.random()*6}s ease-in infinite`;
+  b.style.width=40+Math.random()*40+"px";
+  b.style.height=50+Math.random()*50+"px";
+  document.body.appendChild(b);
+}
+// Sparkles
+for(let i=0;i<30;i++){
+  let s=document.createElement("div");s.classList.add("sparkle");
+  s.style.top=Math.random()*100+"%";s.style.left=Math.random()*100+"%";
+  s.style.animation=`sparkleAnim ${2+Math.random()*3}s infinite`;
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
